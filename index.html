@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Professional To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-tasks"></i>
+                <h1>TaskFlow</h1>
+                <span class="tagline">Your Productivity Companion</span>
+            </div>
+            <div class="user-controls">
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=User&background=667eea&color=fff&bold=true" alt="User" class="user-avatar">
+                    <div class="user-details">
+                        <span class="username">Welcome, User</span>
+                        <span class="user-status">Premium Member</span>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <div class="container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="active"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="#"><i class="fas fa-calendar-alt"></i> Today</a></li>
+                        <li><a href="#"><i class="fas fa-calendar-week"></i> Upcoming</a></li>
+                        <li><a href="#"><i class="fas fa-star"></i> Important</a></li>
+                        <li><a href="#"><i class="fas fa-check-double"></i> Completed</a></li>
+                        <li><a href="#"><i class="fas fa-trash-alt"></i> Trash</a></li>
+                    </ul>
+                </nav>
+
+                <div class="project-section">
+                    <div class="project-header">
+                        <h3>Projects</h3>
+                        <button class="add-project"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <ul class="project-list">
+                        <li><i class="fas fa-circle" style="color: #667eea;"></i> Work</li>
+                        <li><i class="fas fa-circle" style="color: #4CAF50;"></i> Personal</li>
+                        <li><i class="fas fa-circle" style="color: #FF9800;"></i> Shopping</li>
+                        <li><i class="fas fa-circle" style="color: #9C27B0;"></i> Learning</li>
+                    </ul>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalTasks">0</span>
+                        <span class="stat-label">Total Tasks</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="completedTasks">0</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="pendingTasks">0</span>
+                        <span class="stat-label">Pending</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <h2>Welcome back! 👋</h2>
+                    <p>You have <span id="todayTasks">0</span> tasks scheduled for today. Let's get things done!</p>
+                    <div class="date-time">
+                        <span id="currentDate"></span>
+                        <span id="currentTime"></span>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Productivity Score</h3>
+                            <p id="productivityScore">85%</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Completion Rate</h3>
+                            <p id="completionRate">75%</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #FF9800 0%, #FF5722 100%);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Avg. Time</h3>
+                            <p id="avgTime">2h 15m</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Task -->
+                <div class="add-task-section">
+                    <div class="add-task-header">
+                        <h3>Add New Task</h3>
+                        <div class="task-actions">
+                            <button class="btn-icon" id="clearAll"><i class="fas fa-trash"></i> Clear All</button>
+                            <button class="btn-icon" id="sortTasks"><i class="fas fa-sort-amount-down"></i> Sort</button>
+                        </div>
+                    </div>
+                    <div class="add-task-form">
+                        <input type="text" id="taskInput" placeholder="What needs to be done?">
+                        <div class="task-options">
+                            <select id="taskCategory">
+                                <option value="personal">Personal</option>
+                                <option value="work">Work</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="learning">Learning</option>
+                            </select>
+                            <input type="date" id="taskDueDate">
+                            <select id="taskPriority">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                        <button id="addTaskBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Task Filters -->
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                    <button class="filter-btn" data-filter="high">High Priority</button>
+                    <button class="filter-btn" data-filter="today">Today</button>
+                </div>
+
+                <!-- Tasks List -->
+                <div class="tasks-container">
+                    <div class="tasks-header">
+                        <h3>My Tasks</h3>
+                        <div class="tasks-count">
+                            <span id="visibleTasks">0</span> tasks shown
+                        </div>
+                    </div>
+                    
+                    <div class="tasks-list" id="tasksList">
+                        <!-- Tasks will be dynamically added here -->
+                        <div class="empty-state">
+                            <i class="fas fa-tasks"></i>
+                            <h4>No tasks yet</h4>
+                            <p>Add your first task to get started!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span class="toast-message">Task added successfully!</span>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Action</h3>
+            <p>Are you sure you want to delete all tasks? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="confirmCancel" class="btn-secondary">Cancel</button>
+                <button id="confirmDelete" class="btn-danger">Delete All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 TaskFlow. Built with <i class="fas fa-heart"></i> for productivity.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Help Center</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
